@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jorge Zuñiga · Game Developer</title>
+<meta name="description" content="Portafolio de Jorge Zuñiga: desarrollador de videojuegos en Unity y C#, backend y servicios cloud para juegos.">
+<meta property="og:title" content="Jorge Zuñiga · Game Developer">
+<meta property="og:description" content="Juegos en Unity, C# y Unity Gaming Services.">
+<meta property="og:image" content="https://img.itch.zone/aW1nLzMyNDU1OTc4LnBuZw==/315x250%23c/Nje6b%2F.png">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/170467463?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1418; --bg2:#0f2027; --card:#13262e; --card2:#18313a;
+    --line:#24424c; --text:#e6f1f4; --muted:#93aab2; --accent:#4fc3f7; --accent2:#7ee0c3;
+    --itch:#fa5c5c; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,20,24,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:"Fira Code",monospace;font-weight:600;text-decoration:none;color:var(--accent)}
+  .links{display:flex;gap:22px}
+  .links a{text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:500}
+  .links a:hover{color:var(--text)}
+
+  /* hero */
+  header{background:linear-gradient(135deg,#0f2027 0%,#203a43 55%,#2c5364 100%);position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+  .hero{position:relative;z-index:1;display:flex;align-items:center;gap:40px;padding:90px 0 80px}
+  .avatar{width:150px;height:150px;border-radius:50%;border:3px solid var(--accent);box-shadow:0 0 0 8px rgba(79,195,247,.12);flex-shrink:0}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+  .hero .role{font-family:"Fira Code",monospace;color:var(--accent);margin:10px 0 16px;font-size:1.05rem;min-height:1.6em}
+  .hero .role .cursor{display:inline-block;width:9px;background:var(--accent);margin-left:2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero p.lead{color:#c5d8de;max-width:560px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:.93rem;text-decoration:none;transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:18px;height:18px}
+  .btn.primary{background:var(--accent);color:#06222e}
+  .btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+  .btn.itch{background:var(--itch);color:#fff}
+
+  /* sections */
+  section{padding:80px 0}
+  .eyebrow{font-family:"Fira Code",monospace;color:var(--accent2);font-size:.85rem;letter-spacing:.05em}
+  h2{font-size:clamp(1.7rem,3.5vw,2.2rem);font-weight:800;margin:6px 0 10px;letter-spacing:-.01em}
+  .sub{color:var(--muted);max-width:620px;margin-bottom:36px}
+
+  /* featured games */
+  .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+  .game{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+  .game:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .game .cover{aspect-ratio:315/250;overflow:hidden;background:#0a1013}
+  .game .cover img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+  .game:hover .cover img{transform:scale(1.05)}
+  .game .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .game h3{font-size:1.15rem}
+  .game p{color:var(--muted);font-size:.93rem;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(79,195,247,.1);color:var(--accent);border:1px solid rgba(79,195,247,.25)}
+  .actions{display:flex;gap:10px;margin-top:4px}
+  .actions a{font-size:.85rem;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:8px;background:var(--card2);border:1px solid var(--line)}
+  .actions a:hover{border-color:var(--accent)}
+  .actions a.play{background:var(--itch);border-color:var(--itch);color:#fff}
+
+  /* more projects */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .filters button{font:inherit;font-size:.85rem;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:999px;cursor:pointer}
+  .filters button.on{color:#06222e;background:var(--accent2);border-color:var(--accent2)}
+  .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:border-color .2s,transform .2s}
+  .proj:hover{border-color:var(--accent2);transform:translateY(-3px)}
+  .proj .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .proj h3{font-size:1.05rem}
+  .proj .emoji{font-size:1.6rem;line-height:1}
+  .proj p{color:var(--muted);font-size:.9rem;flex:1}
+  .proj .repo{font-family:"Fira Code",monospace;font-size:.78rem;color:var(--accent2)}
+  .hidden{display:none}
+
+  /* experience */
+  .xp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .xp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .xp-card .when{font-family:"Fira Code",monospace;color:var(--accent);font-size:.82rem}
+  .xp-card h3{margin:4px 0 2px}
+  .xp-card .where{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+  .xp-card ul{padding-left:18px;color:#c5d8de;font-size:.93rem}
+  .xp-card li{margin:4px 0}
+
+  /* stack */
+  .stack{display:flex;flex-wrap:wrap;gap:10px}
+  .stack span{background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-weight:600;font-size:.92rem}
+  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+  .about p{color:#c5d8de;margin-bottom:14px}
+  .facts{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .facts li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:.93rem}
+
+  .alt{background:var(--bg2)}
+  footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--muted);font-size:.9rem}
+  footer .btns{justify-content:center;margin:0 0 18px}
+
+  @media (max-width:760px){
+    .links{display:none}
+    .hero{flex-direction:column;text-align:center;padding:60px 0}
+    .hero p.lead{margin:0 auto}
+    .btns{justify-content:center}
+    .xp,.about{grid-template-columns:1fr}
+    .games,.projects{grid-template-columns:1fr}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">&lt;Chacashi /&gt;</a>
+    <div class="links">
+      <a href="#juegos">Juegos</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#sobre-mi">Sobre mí</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero">
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/170467463?v=4" alt="Jorge Zuñiga">
+    <div>
+      <h1>Jorge Zuñiga</h1>
+      <div class="role"><span id="typed"></span><span class="cursor">&nbsp;</span></div>
+      <p class="lead">Game Developer en Unity y C#. Hago juegos 2D, 3D y mobile, y me especializo en backend y servicios cloud para videojuegos con Unity Gaming Services.</p>
+      <div class="btns">
+        <a class="btn primary" href="#juegos">Ver mis juegos</a>
+        <a class="btn itch" href="https://hatchimba.itch.io/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.415-.486.593a2.788 2.788 0 0 1-1.95.794c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.37-.486-.593-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.757 0-1.446-.304-1.948-.795a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.794 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.935zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/></svg>
+          itch.io
+        </a>
+        <a class="btn ghost" href="https://github.com/Chacashi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          GitHub
+        </a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/jorgezugaray" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="juegos">
+  <div class="wrap">
+    <div class="eyebrow">// juegos publicados</div>
+    <h2>🎮 Mis juegos</h2>
+    <p class="sub">Juegos que puedes jugar ahora mismo en itch.io, de RPG mobile a shooters 3D y party games multijugador.</p>
+    <div class="games">
+
+      <article class="game">
+        <a class="cover" href="https://hatchimba.itch.io/alien" target="_blank" rel="noopener"><img loading="lazy" src="https://img.itch.zone/aW1nLzMyNDU1OTc4LnBuZw==/315x250%23c/Nje6b%2F.png" alt="Alien Farms"></a>
+        <div class="body">
+          <h3>Alien Farms</h3>
+          <p>Party game 1v1 multijugador local: lleva más animales a tu zona antes de que se acabe el tiempo.</p>
+          <div class="tags"><span class="tag">Unity 6</span><span class="tag">URP</span><span class="tag">New Input System</span></div>
+          <div class="actions"><a class="play" href="https://hatchimba.itch.io/alien" target="_blank" rel="noopener">▶ Jugar</a><a href="https://github.com/Chacashi/Alien-Farms" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+
+      <article class="game">
+        <a class="cover" href="https://hatchimba.itch.io/sumaq-llaqta" target="_blank" rel="noopener"><img loading="lazy" src="https://img.itch.zone/aW1nLzI4OTYwNDY1LnBuZw==/315x250%23c/y6cEOG.png" alt="Sumaq Llaqta"></a>
+        <div class="body">
+          <h3>Sumaq Llaqta</h3>
+          <p>RPG 2D de aventura para mobile.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">2D</span><span class="tag">Mobile</span></div>
+          <div class="actions"><a class="play" href="https://hatchimba.itch.io/sumaq-llaqta" target="_blank" rel="noopener">▶ Jugar</a></div>
+        </div>
+      </article>
+
+      <article class="game">
+        <a class="cover" href="https://hatchimba.itch.io/el-ultimo-golpe" target="_blank" rel="noopener"><img loading="lazy" src="https://img.itch.zone/aW1nLzIyMDI4NjUxLnBuZw==/315x250%23c/oXYXiR.png" alt="El Último Golpe"></a>
+        <div class="body">
+          <h3>El Último Golpe</h3>
+          <p>Shooter en primera persona sobre el asalto a un banco. Mecánicas en C# y escenarios modelados en 3ds Max.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">FPS</span><span class="tag">3ds Max</span></div>
+          <div class="actions"><a class="play" href="https://hatchimba.itch.io/el-ultimo-golpe" target="_blank" rel="noopener">▶ Jugar</a><a href="https://github.com/Chacashi/El-ultimo-Golpe-1.0" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+
+      <article class="game">
+        <a class="cover" href="https://hatchimba.itch.io/ecos-digitales" target="_blank" rel="noopener"><img loading="lazy" src="https://img.itch.zone/aW1nLzMyNDExNzc4LnBuZw==/315x250%23c/vVCAIv.png" alt="Ecos Digitales"></a>
+        <div class="body">
+          <h3>Ecos Digitales</h3>
+          <p>Disponible en itch.io.</p>
+          <div class="tags"><span class="tag">Unity</span></div>
+          <div class="actions"><a class="play" href="https://hatchimba.itch.io/ecos-digitales" target="_blank" rel="noopener">▶ Jugar</a></div>
+        </div>
+      </article>
+
+      <article class="game">
+        <a class="cover" href="https://hatchimba.itch.io/misionrestaurante" target="_blank" rel="noopener"><img loading="lazy" src="https://img.itch.zone/aW1nLzE2NzU4NTU2LnBuZw==/315x250%23c/EW6V%2Ft.png" alt="Misión Restaurante"></a>
+        <div class="body">
+          <h3>Misión Restaurante</h3>
+          <p>Proyecto final del curso de Programación, hecho en Unity con C#.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span></div>
+          <div class="actions"><a class="play" href="https://hatchimba.itch.io/misionrestaurante" target="_blank" rel="noopener">▶ Jugar</a><a href="https://github.com/Chacashi/Mision-Restaurante" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+
+      <article class="game">
+        <a class="cover" href="https://hatchimba.itch.io/susana" target="_blank" rel="noopener"><img loading="lazy" src="https://img.itch.zone/aW1nLzE4ODkxOTU0LnBuZw==/315x250%23c/6LNwH6.png" alt="Susana"></a>
+        <div class="body">
+          <h3>Susana</h3>
+          <p>Disponible en itch.io.</p>
+          <div class="tags"><span class="tag">Unity</span></div>
+          <div class="actions"><a class="play" href="https://hatchimba.itch.io/susana" target="_blank" rel="noopener">▶ Jugar</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="proyectos" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">// en github</div>
+    <h2>🛠️ Más proyectos</h2>
+    <p class="sub">Prototipos, proyectos de curso y experimentos técnicos: multijugador, hardware, audio dinámico y shaders.</p>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">Todos</button>
+      <button data-f="multi">Multijugador</button>
+      <button data-f="tech">Técnico</button>
+      <button data-f="game">Juegos</button>
+    </div>
+    <div class="projects" id="projects">
+      <a class="proj" data-cat="multi" href="https://github.com/Chacashi/ConsolasBoom" target="_blank" rel="noopener">
+        <div class="top"><h3>House Escape</h3><span class="emoji">🏠</span></div>
+        <p>Juego cooperativo para consola con gamepads, de 1 a 4 jugadores, con co-op online (Netcode for GameObjects) y pantalla dividida.</p>
+        <div class="tags"><span class="tag">Netcode</span><span class="tag">Co-op</span></div>
+        <span class="repo">Chacashi/ConsolasBoom</span>
+      </a>
+      <a class="proj" data-cat="tech game" href="https://github.com/Chacashi/MateoSobreRuedas" target="_blank" rel="noopener">
+        <div class="top"><h3>Mateo Sobre Ruedas</h3><span class="emoji">♿</span></div>
+        <p>Juego 2D de concientización sobre el uso de silla de ruedas, con mando físico hecho con Arduino y versión WebGL.</p>
+        <div class="tags"><span class="tag">Arduino</span><span class="tag">WebGL</span></div>
+        <span class="repo">Chacashi/MateoSobreRuedas</span>
+      </a>
+      <a class="proj" data-cat="game" href="https://github.com/Chacashi/Masked-Sight" target="_blank" rel="noopener">
+        <div class="top"><h3>Masked Sight</h3><span class="emoji">🎭</span></div>
+        <p>Cambio de dimensión, niveles a oscuras, enemigos que se teletransportan y selector de niveles.</p>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">Puzzle</span></div>
+        <span class="repo">Chacashi/Masked-Sight</span>
+      </a>
+      <a class="proj" data-cat="tech game" href="https://github.com/Chacashi/Grosso-DefensaAlaGranja" target="_blank" rel="noopener">
+        <div class="top"><h3>Defensa de la Granja</h3><span class="emoji">🚜</span></div>
+        <p>Juego en Unity con audio dinámico integrado con FMOD.</p>
+        <div class="tags"><span class="tag">FMOD</span><span class="tag">Audio</span></div>
+        <span class="repo">Chacashi/Grosso-DefensaAlaGranja</span>
+      </a>
+      <a class="proj" data-cat="game" href="https://github.com/Chacashi/Yandere-Killer" target="_blank" rel="noopener">
+        <div class="top"><h3>Yandere Killer</h3><span class="emoji">🔪</span></div>
+        <p>Prototipo de sigilo en tercera persona con conos de visión de enemigos.</p>
+        <div class="tags"><span class="tag">Sigilo</span><span class="tag">IA</span></div>
+        <span class="repo">Chacashi/Yandere-Killer</span>
+      </a>
+      <a class="proj" data-cat="game" href="https://github.com/Chacashi/Bolling-Brainrot" target="_blank" rel="noopener">
+        <div class="top"><h3>Bolling Brainrot</h3><span class="emoji">🎳</span></div>
+        <p>Juego de bolos con física de bola y pinos.</p>
+        <div class="tags"><span class="tag">Física</span><span class="tag">3D</span></div>
+        <span class="repo">Chacashi/Bolling-Brainrot</span>
+      </a>
+      <a class="proj" data-cat="game" href="https://github.com/Chacashi/GameCards-" target="_blank" rel="noopener">
+        <div class="top"><h3>GameCards</h3><span class="emoji">🃏</span></div>
+        <p>Juego de cartas contrarreloj hecho en Unity con C#.</p>
+        <div class="tags"><span class="tag">Cartas</span><span class="tag">C#</span></div>
+        <span class="repo">Chacashi/GameCards-</span>
+      </a>
+      <a class="proj" data-cat="game" href="https://github.com/Chacashi/Anime-Trivia" target="_blank" rel="noopener">
+        <div class="top"><h3>Anime Trivia</h3><span class="emoji">❓</span></div>
+        <p>Preguntas de opción múltiple, puntaje y pantalla de resultados.</p>
+        <div class="tags"><span class="tag">UI</span><span class="tag">Trivia</span></div>
+        <span class="repo">Chacashi/Anime-Trivia</span>
+      </a>
+      <a class="proj" data-cat="tech" href="https://github.com/Chacashi/Graficos-Shaders" target="_blank" rel="noopener">
+        <div class="top"><h3>Gráficos y Shaders</h3><span class="emoji">✨</span></div>
+        <p>Prácticas de gráficos por computadora: shaders y efectos visuales en Unity.</p>
+        <div class="tags"><span class="tag">Shaders</span><span class="tag">VFX</span></div>
+        <span class="repo">Chacashi/Graficos-Shaders</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="eyebrow">// experiencia</div>
+    <h2>💼 Experiencia</h2>
+    <p class="sub">Desarrollo de videojuegos y servicios cloud en ARK Entertainment.</p>
+    <div class="xp">
+      <div class="xp-card">
+        <div class="when">abr 2026 – sep 2026</div>
+        <h3>Practicante de desarrollo</h3>
+        <div class="where">ARK Entertainment</div>
+        <ul>
+          <li>Anuncios, leaderboards y ruleta de premios en juegos hyper casual.</li>
+          <li>Plantilla reutilizable de Unity Gaming Services.</li>
+          <li>Arquitectura cloud para un juego de cartas 2D.</li>
+        </ul>
+      </div>
+      <div class="xp-card">
+        <div class="when">ene 2025 – abr 2025</div>
+        <h3>Pasante</h3>
+        <div class="where">ARK Entertainment</div>
+        <ul>
+          <li>Autenticación y cuentas con UGS.</li>
+          <li>Sobres, colección, economía, progreso y amigos en un juego de cartas 2D.</li>
+          <li>Integración de minijuegos y sistema multi-idioma.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi" class="alt">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow">// sobre mí</div>
+      <h2>👋 Hola, soy Jorge</h2>
+      <p>Estudio <strong>Diseño y Desarrollo de Simuladores y Videojuegos</strong> en <strong>TECSUP</strong>. Trabajo con <strong>Unity y C#</strong> en juegos 2D, 3D y mobile.</p>
+      <p>Me estoy especializando en <strong>backend y servicios cloud para videojuegos</strong>: autenticación, guardado en la nube, leaderboards, economía y multijugador con Unity Gaming Services.</p>
+      <div class="eyebrow" style="margin-top:28px;margin-bottom:12px">// stack</div>
+      <div class="stack">
+        <span>Unity</span><span>C#</span><span>Unity Gaming Services</span><span>Netcode</span><span>WebGL</span><span>Mobile</span><span>FMOD</span><span>Arduino</span><span>3ds Max</span><span>Git</span>
+      </div>
+    </div>
+    <ul class="facts">
+      <li>📍 Lima, Perú</li>
+      <li>🎓 TECSUP · Simuladores y Videojuegos</li>
+      <li>🕹️ Construí un mando físico con Arduino para uno de mis juegos</li>
+      <li>🌱 Aprendiendo arquitectura backend, servicios cloud e inglés</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="btns">
+      <a class="btn itch" href="https://hatchimba.itch.io/" target="_blank" rel="noopener">itch.io</a>
+      <a class="btn ghost" href="https://github.com/Chacashi" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/jorgezugaray" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p>© <span id="y"></span> Jorge Zuñiga · Hecho con ☕ y Unity en la cabeza</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // typing effect
+  const lines = ['Desarrollador de videojuegos 🎮','Unity | C# | Unity Gaming Services','Backend y cloud para juegos ☁️'];
+  const el = document.getElementById('typed');
+  let li = 0, ci = 0, del = false;
+  (function tick(){
+    const t = lines[li];
+    el.textContent = t.slice(0, ci);
+    if(!del && ci < t.length){ ci++; setTimeout(tick, 55); }
+    else if(!del){ del = true; setTimeout(tick, 1600); }
+    else if(ci > 0){ ci--; setTimeout(tick, 25); }
+    else { del = false; li = (li + 1) % lines.length; setTimeout(tick, 300); }
+  })();
+
+  // filters
+  document.getElementById('filters').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll('#projects .proj').forEach(p => {
+      p.classList.toggle('hidden', f !== 'all' && !p.dataset.cat.split(' ').includes(f));
+    });
+  });
+</script>
+</body>
+</html>
